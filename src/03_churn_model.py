@@ -204,7 +204,7 @@ for ax, (name, y_prob, y_pred) in zip(
 plt.tight_layout()
 plt.savefig("outputs/charts/Model_ROC_Curves.png",bbox_inches="tight")
 plt.close()
-print("✅ ROC curves saved")
+print("[ok] ROC curves saved")
 
 # Confusion matrices
 fig, axes = plt.subplots(1,3,figsize=(14,4))
@@ -223,7 +223,7 @@ for ax, (name, y_pred) in zip(
 plt.tight_layout()
 plt.savefig("outputs/charts/Model_ConfusionMatrices.png",bbox_inches="tight")
 plt.close()
-print("✅ Confusion matrices saved")
+print(" [ok] Confusion matrices saved")
 
 # ============================================================
 # FEATURE IMPORTANCE — XGBoost
@@ -242,7 +242,7 @@ for bar, val in zip(bars, fi["Importance"][::-1]):
 plt.tight_layout()
 plt.savefig("outputs/charts/Model_FeatureImportance.png",bbox_inches="tight")
 plt.close()
-print("✅ Feature importance saved")
+print(" [ok] Feature importance saved")
 print("\nTop 10 features:")
 print(fi.head(10).to_string(index=False))
 
@@ -260,7 +260,7 @@ plt.title("SHAP Summary Plot — XGBoost Churn Model",fontweight="bold",fontsize
 plt.tight_layout()
 plt.savefig("outputs/charts/Model_SHAP_Summary.png",bbox_inches="tight")
 plt.close()
-print("✅ SHAP summary saved")
+print("[ok] SHAP summary saved")
 
 # SHAP bar plot
 fig, ax = plt.subplots(figsize=(10,8))
@@ -270,7 +270,7 @@ plt.title("SHAP Feature Importance (Mean |SHAP|)",fontweight="bold",fontsize=13)
 plt.tight_layout()
 plt.savefig("outputs/charts/Model_SHAP_Bar.png",bbox_inches="tight")
 plt.close()
-print("✅ SHAP bar saved")
+print("[ok] SHAP bar saved")
 
 # ============================================================
 # CHURN PROBABILITY SCORES → save to master
@@ -294,6 +294,6 @@ master_scored.to_csv("data/processed/master_scored.csv", index=False)
 joblib.dump(xgb,    "models/xgboost_churn.pkl")
 joblib.dump(rf,     "models/random_forest_churn.pkl")
 joblib.dump(scaler, "models/scaler.pkl")
-print("\n✅ Models saved to models/")
-print("✅ Scored master saved to data/processed/master_scored.csv")
-print("\n✅ CHURN MODELING COMPLETE")
+print("\n[ok] Models saved to models/")
+print("[ok] Scored master saved to data/processed/master_scored.csv")
+print("\n[ok] CHURN MODELING COMPLETE")

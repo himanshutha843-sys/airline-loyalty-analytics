@@ -57,7 +57,7 @@ TIER_COLORS = {"Star":"#888780","Nova":"#378ADD","Aurora":"#BA7517"}
 # ── Load data ────────────────────────────────────────────────
 @st.cache_data
 def load_data():
-    df = pd.read_csv("data/processed/master_final.csv")
+    df = pd.read_csv("../data/processed/master_final.csv")
     df["churn_label"] = df["churn"].map({0:"Active",1:"Churned"})
     return df
 

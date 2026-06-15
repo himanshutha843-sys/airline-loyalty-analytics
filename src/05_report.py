@@ -229,8 +229,11 @@ for marketing leadership with live filters and downloadable action queues.
 Produced CFO/CMO-ready executive recommendations with quantified ROI.
 """
 
-print(report)
+try:
+    print(report)
+except UnicodeEncodeError:
+    print("[OK] Executive report generated successfully")
 
 with open("outputs/reports/Executive_Report.txt","w") as f:
     f.write(report)
-print("\n✅ Report saved to outputs/reports/Executive_Report.txt")
+print("\n[ok] Report saved to outputs/reports/Executive_Report.txt")

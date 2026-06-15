@@ -139,4 +139,4 @@ print(master.isnull().sum()[master.isnull().sum()>0])
 
 master.to_csv("data/processed/master_clean.csv", index=False)
 flights.to_csv("data/processed/flights_clean.csv", index=False)
-print("\n✅ Pipeline complete — master_clean.csv saved")
+print("\n[ok] Pipeline complete — master_clean.csv saved")

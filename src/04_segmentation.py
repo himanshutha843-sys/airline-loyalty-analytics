@@ -88,7 +88,7 @@ ax.legend()
 plt.tight_layout()
 plt.savefig("outputs/charts/Segmentation_Elbow.png", bbox_inches="tight")
 plt.close()
-print("✅ Elbow chart saved")
+print("[ok] Elbow chart saved")
 
 # Final K-Means with K=5
 km5 = KMeans(n_clusters=5, random_state=42, n_init=20)
@@ -147,7 +147,7 @@ if cp["segment_name"].nunique() < 5:
                 "Reward Hunter","Dormant At-Risk"]
     cp["segment_name"] = fallback
 
-print("\nCluster → Segment mapping:")
+print("\nCluster to Segment mapping:")
 print(cp[["count","avg_clv","avg_activity","churn_rate","segment_name"]].to_string())
 
 cluster_name_map = cp["segment_name"].to_dict()
@@ -328,7 +328,7 @@ ax.tick_params(axis="y", rotation=0, labelsize=8)
 plt.tight_layout()
 plt.savefig("outputs/charts/Segmentation_Overview.png", bbox_inches="tight")
 plt.close()
-print("✅ Segmentation overview saved")
+print("[ok] Segmentation overview saved")
 
 # ============================================================
 # SEGMENT SUMMARY TABLE
@@ -367,7 +367,7 @@ print(f"Avg CLV per at-risk:   ${revenue_at_risk/customers_at_risk:,.0f}")
 
 # Save final enriched master
 master.to_csv("data/processed/master_final.csv", index=False)
-print("\n✅ master_final.csv saved")
+print("\n[ok] master_final.csv saved")
 
 # ============================================================
 # RETENTION ACTION PLAN — Top 20 priority customers
@@ -382,4 +382,4 @@ print(top_priority[["Loyalty Number","Loyalty Card","CLV",
                     "churn_probability","retention_priority",
                     "recommended_action"]].to_string(index=False))
 
-print("\n✅ SEGMENTATION & RETENTION ENGINE COMPLETE")
+print("\n[ok] SEGMENTATION & RETENTION ENGINE COMPLETE")

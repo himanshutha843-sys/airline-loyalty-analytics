@@ -25,7 +25,7 @@ for name, script in steps:
     result = subprocess.run([sys.executable, script], capture_output=True, text=True)
     elapsed = time.time() - t0
     if result.returncode == 0:
-        print(f"   ✅ Done in {elapsed:.1f}s")
+        print(f"   [ok] Done in {elapsed:.1f}s")
         # Print last 3 lines of output
         lines = [l for l in result.stdout.strip().split("\n") if l.strip()]
         for l in lines[-3:]: print(f"      {l}")

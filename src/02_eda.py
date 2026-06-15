@@ -70,7 +70,7 @@ ax.set_title("Salary Distribution by Tier",fontweight="bold"); ax.set_xlabel("An
 ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x,_: f"${x/1000:.0f}K"))
 
 plt.tight_layout(); plt.savefig("outputs/charts/BlockA_Demographics.png",bbox_inches="tight"); plt.close()
-print("✅ BlockA saved")
+print("[ok] BlockA saved")
 
 # ============================================================
 # BLOCK B — Churners vs Active
@@ -135,7 +135,7 @@ for i,v in enumerate(edu_vals): ax.text(v+0.1,i,f"{v:.1f}%",va="center",fontsize
 ax.set_title("Churn Rate by Education",fontweight="bold"); ax.set_xlabel("Churn Rate (%)")
 
 plt.tight_layout(); plt.savefig("outputs/charts/BlockB_Churn.png",bbox_inches="tight"); plt.close()
-print("✅ BlockB saved")
+print("[ok] BlockB saved")
 
 # ============================================================
 # BLOCK C — Flight Behaviour
@@ -194,7 +194,7 @@ for patch,color in zip(bp2["boxes"],TIER_COLORS.values()): patch.set_facecolor(c
 ax.set_title("Activity Rate by Tier",fontweight="bold"); ax.set_ylabel("Active months / Total months")
 
 plt.tight_layout(); plt.savefig("outputs/charts/BlockC_FlightBehaviour.png",bbox_inches="tight"); plt.close()
-print("✅ BlockC saved")
+print("[ok] BlockC saved")
 
 # ============================================================
 # BLOCK D — Seasonality
@@ -236,7 +236,7 @@ ax.bar(cy.index.astype(int)+0.2,cy.values,width=0.4,label="Cancellations",color=
 ax.set_title("Enrollments vs Cancellations by Year",fontweight="bold"); ax.legend(fontsize=9)
 
 plt.tight_layout(); plt.savefig("outputs/charts/BlockD_Seasonality.png",bbox_inches="tight"); plt.close()
-print("✅ BlockD saved")
+print("[ok] BlockD saved")
 
 # ============================================================
 # BLOCK E — Correlation Matrix
@@ -260,6 +260,6 @@ sns.heatmap(corr,mask=mask,ax=ax,annot=True,fmt=".2f",cmap="RdYlGn",
             center=0,vmin=-1,vmax=1,linewidths=0.4,square=True,annot_kws={"size":8})
 ax.set_title("Correlation Matrix — Key Features vs Churn",fontweight="bold",fontsize=13)
 plt.tight_layout(); plt.savefig("outputs/charts/BlockE_Correlation.png",bbox_inches="tight"); plt.close()
-print("✅ BlockE saved")
+print("[ok] BlockE saved")
 
-print("\n✅ ALL EDA COMPLETE — charts in outputs/charts/")
+print("\n[ok] ALL EDA COMPLETE — charts in outputs/charts/")
